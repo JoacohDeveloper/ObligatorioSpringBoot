@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subir Archivo</title>
+  </head>
+  <body>
+    <h1>Subir archivo</h1>
+
+    <form action="/uploadfile" method="POST" enctype="multipart/form-data">
+      <label
+        >Subir Archivo
+        <input type="file" name="archivo" />
+        <input type="submit" value="Subir" />
+      </label>
+    </form>
+
+    <th:block th:if="${archivos.length}">
+      <h2>Archivos subidos</h2>
+
+      <ul>
+        <li th:each="a : ${archivos}">
+          <a
+            download
+            th:href="@{/subidos/{archivo}(archivo=${a})}"
+            th:text="${a}"
+          ></a>
+        </li>
+      </ul>
+    </th:block>
+
+    <p th:if="${mensaje}" th:text="${mensaje}"></p>
+  </body>
+</html>
